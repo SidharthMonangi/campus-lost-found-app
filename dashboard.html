@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - VIT Vellore Lost & Found</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+
+    <nav class="glass-panel navbar container">
+        <div class="nav-brand">
+            🎓 VIT Vellore LF
+        </div>
+        <div class="nav-links">
+            <a href="dashboard.html" class="active">Lost Items</a>
+            <a href="found.html">Found Items</a>
+            <a href="report.html">Report Item</a>
+            <a href="myreports.html">My Reports</a>
+        </div>
+        <div class="user-controls">
+            <button class="theme-toggle" aria-label="Toggle Dark Mode"></button>
+            <div style="font-weight: 600; font-size: 0.95rem; color: var(--text-main);">Sidhu</div>
+            <a href="index.html" id="logoutBtn" class="btn btn-secondary">Logout</a>
+        </div>
+    </nav>
+
+    <main class="container">
+        <div class="stats-grid">
+            <div class="glass-panel stat-card stat-lost">
+                <div class="stat-icon">🔍</div>
+                <div class="stat-info">
+                    <p>Total Lost</p>
+                    <h3 id="statLost">0</h3>
+                </div>
+            </div>
+            <div class="glass-panel stat-card stat-found">
+                <div class="stat-icon">📍</div>
+                <div class="stat-info">
+                    <p>Total Found</p>
+                    <h3 id="statFound">0</h3>
+                </div>
+            </div>
+            <div class="glass-panel stat-card stat-resolved">
+                <div class="stat-icon">✅</div>
+                <div class="stat-info">
+                    <p>Resolved</p>
+                    <h3 id="statResolved">0</h3>
+                </div>
+            </div>
+        </div>
+
+        <div class="section-header">
+            <h2>Recent Lost Items</h2>
+            <div class="filter-group">
+                <div class="search-input-wrapper">
+                    <span class="search-icon">🔍</span>
+                    <input type="text" id="searchQuery" class="form-control" placeholder="Search items...">
+                </div>
+                <input type="date" id="searchDate" class="form-control" style="width: 140px;" title="Filter by Date">
+                <select id="searchStatus" class="form-control" style="width: 130px;">
+                    <option value="All">All Status</option>
+                    <option value="Pending">Pending</option>
+                    <option value="Resolved">Resolved</option>
+                </select>
+                <select id="searchCategory" class="form-control" style="width: 140px;">
+                    <option>All Categories</option>
+                    <option>Electronics</option>
+                    <option>Wallets & IDs</option>
+                    <option>Bags & Backpacks</option>
+                    <option>Keys</option>
+                    <option>Other</option>
+                </select>
+                <select id="sortOrder" class="form-control" style="width: 120px;">
+                    <option value="Latest">Latest</option>
+                    <option value="Oldest">Oldest</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="grid" id="lostItemsGrid">
+            <!-- Items injected via app.js -->
+        </div>
+    </main>
+    <script src="js/utils.js"></script>
+    <script src="js/storage.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/main.js"></script>
+</body>
+
+</html>

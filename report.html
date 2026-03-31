@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Report Item - VIT Vellore Lost & Found</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <style>
+        .report-form-card {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 3rem;
+        }
+        .form-row {
+            display: flex;
+            gap: 1.5rem;
+        }
+        .form-row .form-group {
+            flex: 1;
+        }
+        .file-upload {
+            border: 2px dashed rgba(42, 82, 152, 0.3);
+            text-align: center;
+            padding: 3rem 1rem;
+            border-radius: 8px;
+            background: rgba(42, 82, 152, 0.05);
+            margin-bottom: 1.5rem;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        .file-upload:hover {
+            background: rgba(42, 82, 152, 0.1);
+            border-color: var(--primary-color);
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="glass-panel navbar container">
+        <div class="nav-brand">
+            <a href="dashboard.html" style="text-decoration: none; color: inherit; display:flex; gap: 0.5rem;">🎓 VIT Vellore LF</a>
+        </div>
+        <div class="nav-links">
+            <a href="dashboard.html">Lost Items</a>
+            <a href="found.html">Found Items</a>
+            <a href="report.html" class="active">Report Item</a>
+            <a href="myreports.html">My Reports</a>
+        </div>
+        <div class="user-controls">
+            <button class="theme-toggle" aria-label="Toggle Dark Mode"></button>
+            <div style="font-weight: 600; font-size: 0.95rem; color: var(--text-main);">Sidhu</div>
+            <a href="index.html" id="logoutBtn" class="btn btn-secondary">Logout</a>
+        </div>
+    </nav>
+
+    <main class="container">
+        <div class="glass-panel report-form-card">
+            <h2 style="margin-bottom: 2rem; color: var(--primary-color);">Report Lost / Found Item</h2>
+            
+            <form id="reportForm">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Report Type</label>
+                        <select id="reportType" class="form-control" required>
+                            <option value="lost">I Lost an Item</option>
+                            <option value="found">I Found an Item</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Category</label>
+                        <select id="reportCategory" class="form-control" required>
+                            <option value="">Select Category...</option>
+                            <option>Electronics</option>
+                            <option>Wallets & IDs</option>
+                            <option>Bags & Backpacks</option>
+                            <option>Keys</option>
+                            <option>Other</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Item Name</label>
+                    <input type="text" id="reportName" class="form-control" placeholder="e.g. Blue iPhone 13 Pro" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Description (include identifiers, color, brand)</label>
+                    <textarea id="reportDesc" class="form-control" rows="4" placeholder="Detailed description..." required></textarea>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Location (Lost/Found)</label>
+                        <input type="text" id="reportLocation" class="form-control" placeholder="e.g. Room 104, SJT" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Date</label>
+                        <input type="date" id="reportDate" class="form-control" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Upload Image Preview</label>
+                    <div class="file-upload">
+                        <label for="imageInput" style="cursor: pointer; display: block; margin-bottom: 0;">
+                            📸 Click here to select image
+                        </label>
+                        <input type="file" id="imageInput" accept="image/*" style="display: none;">
+                        <img id="imagePreview" alt="Image Preview" style="display: none; max-width: 100%; max-height: 200px; margin: 1rem auto 0; border-radius: 8px;">
+                    </div>
+                </div>
+
+                <button type="submit" class="btn btn-primary" style="width: 100%; justify-content: center; padding: 1rem; font-size: 1.1rem;">
+                    Submit Report
+                </button>
+            </form>
+        </div>
+    </main>
+    <script src="js/utils.js"></script>
+    <script src="js/storage.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>

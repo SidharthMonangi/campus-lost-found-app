@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Reports - VIT Vellore Lost & Found</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+    <nav class="glass-panel navbar container">
+        <div class="nav-brand">
+            🎓 VIT Vellore LF
+        </div>
+        <div class="nav-links">
+            <a href="dashboard.html">Lost Items</a>
+            <a href="found.html">Found Items</a>
+            <a href="report.html">Report Item</a>
+            <a href="myreports.html" class="active">My Reports</a>
+        </div>
+        <div class="user-controls">
+            <button class="theme-toggle" aria-label="Toggle Dark Mode"></button>
+            <div style="font-weight: 600; font-size: 0.95rem; color: var(--text-main);">Sidhu</div>
+            <a href="index.html" id="logoutBtn" class="btn btn-secondary">Logout</a>
+        </div>
+    </nav>
+
+    <main class="container">
+        <div class="section-header">
+            <h2>My Submitted Reports</h2>
+        </div>
+
+        <div class="grid" id="myReportsGrid" style="margin-bottom: 4rem;">
+            <!-- Items injected via JS -->
+        </div>
+
+        <div class="section-header">
+            <h2>My Bookmarked Items</h2>
+        </div>
+
+        <div class="grid" id="myBookmarksGrid">
+            <!-- Items injected via JS -->
+        </div>
+    </main>
+    <script src="js/utils.js"></script>
+    <script src="js/storage.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
